@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# React/Vite
+node_modules/
+dist/
+
+# Data & outputs
+uploads/
+outputs/
+
+# OS files
+.DS_Store
+
+dataset/cancer_data.csv

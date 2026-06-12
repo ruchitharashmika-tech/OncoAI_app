@@ -1,0 +1,342 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top left, #0b1020, #05060c);
+  color: white;
+  overflow-x: hidden;
+}
+
+/* ================= BACKGROUND GLOW ORBS ================= */
+body::before {
+  content: "";
+  position: fixed;
+  top: -120px;
+  left: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.35), transparent 60%),
+              radial-gradient(circle, rgba(251, 113, 133, 0.25), transparent 70%);
+  filter: blur(90px);
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: -120px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.35), transparent 60%),
+              radial-gradient(circle, rgba(34, 197, 94, 0.2), transparent 70%);
+  filter: blur(90px);
+  z-index: -1;
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 60px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar h1 {
+  font-size: 38px;
+  font-weight: 800;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #fb7185, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.75);
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #34d399;
+}
+
+/* ================= HERO SECTION ================= */
+.hero {
+  padding: 70px 20px;
+  text-align: center;
+}
+
+.hero-text {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.hero-text h2 {
+  font-size: 58px;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #fb7185, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 25px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 750px;
+  margin: auto;
+  line-height: 1.8;
+}
+
+.hero-image {
+  width: 520px;
+  max-width: 90%;
+  display: block;
+  margin: 35px auto;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ================= INPUTS & BUTTONS ================= */
+input {
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: white;
+  outline: none;
+  margin-top: 20px;
+  backdrop-filter: blur(10px);
+}
+
+input::file-selector-button {
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #fb7185);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  margin-right: 15px;
+}
+
+button {
+  padding: 15px 35px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #22d3ee, #a855f7, #fb7185, #34d399);
+  color: white;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 25px rgba(168, 85, 247, 0.3);
+  display: block;
+  margin: 30px auto;
+}
+
+button:hover {
+  transform: translateY(-4px);
+}
+
+/* ================= FEATURES GRID ================= */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  padding: 40px 60px 70px;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 35px;
+  backdrop-filter: blur(16px);
+  transition: 0.3s;
+  min-height: 350px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow: 0 15px 35px rgba(34, 211, 238, 0.15);
+}
+
+.card h3 {
+  color: #34d399;
+  margin-bottom: 20px;
+  font-size: 24px;
+  text-align: center;
+}
+
+.card p {
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* ================= MINI IMAGES ================= */
+.mini-images {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mini-images img {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.mini-images img:hover {
+  transform: scale(1.02);
+}
+
+/* ================= WORKFLOW STYLES ================= */
+.workflow-grid {
+  padding: 30px;
+}
+
+.workflow-title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 900;
+  margin-bottom: 25px;
+  background: linear-gradient(90deg, #22d3ee, #a78bfa, #fb7185, #34d399);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pipeline-box {
+  margin-bottom: 25px;
+  padding: 18px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
+}
+
+.pipeline {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+.node {
+  min-width: 160px;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: 0.3s;
+}
+
+.node:not(:last-child)::after {
+  content: "➜";
+  position: absolute;
+  right: -18px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.node.input { background: linear-gradient(135deg, #38bdf8, #2563eb); }
+.node.process { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+.node.pathway { background: linear-gradient(135deg, #22c55e, #16a34a); }
+.node.analysis { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+.node.ai { background: linear-gradient(135deg, #a855f7, #ec4899); }
+
+.node.done { outline: 2px solid #22c55e; }
+.node.running {
+  animation: pulse 1.2s infinite;
+  outline: 2px solid #60a5fa;
+}
+.node.pending { opacity: 0.6; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 5px rgba(96, 165, 250, 0.4); }
+  50% { box-shadow: 0 0 18px rgba(96, 165, 250, 0.9); }
+  100% { box-shadow: 0 0 5px rgba(96, 165, 250, 0.4); }
+}
+
+/* ================= PDF / PRINT EXPORT LOGIC ================= */
+@media print {
+  /* Hide the nav, buttons, and orbs on the PDF */
+  .navbar, .no-print, .nav-links, button, input {
+    display: none !important;
+  }
+  
+  body::before, body::after {
+    display: none !important;
+  }
+
+  /* Make report look formal: White background, black text */
+  .printable-report {
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    padding: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  h1, h2, h3, h4, p, div, li {
+    color: black !important;
+  }
+
+  /* Change dark boxes to light grey for readability in PDF */
+  div[style*="background: #111827"], 
+  div[style*="background: #0f172a"] {
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1100px) {
+  .features { grid-template-columns: 1fr 1fr; }
+  .hero-text h2 { font-size: 44px; }
+}
+
+@media (max-width: 700px) {
+  .features { grid-template-columns: 1fr; }
+  .navbar { flex-direction: column; gap: 20px; padding: 20px; }
+  .hero-text h2 { font-size: 34px; }
+}
